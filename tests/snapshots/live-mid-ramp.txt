@@ -1,0 +1,12 @@
+ http-load-testing  Load test  ·  shop.example.com  ·  8 URLs                   00:02:14 / 00:10:15
+───────────────────────────────────────────────────────────────────────────────────────────────────
+ ▸ Increase 30→50 users             phase 2/4    ██████████████████████░░░░░░░░░░░░░░░░░░░░░░░  48%
+   Users        41 / 40 users  ·  18.2 req/s  ·  total 2,431  ·  errors 0.29% (7)
+   Latency      p50 412 ms  ·  p95 1.42 s ✔ target 3.00 s  ·  p99 2.10 s  ·  TTFB p95 380 ms
+   p95 trend    ▃▄▄▄▄▃▃▃▂▂▂▁▁▁▁▁▁▂▂▃▃▄▄▅▅▆▆▆▆▆▆▅▅▄▄▄▃▃▃▃▃▃▄▄▅▅▆▆▇▇██████▇▇▇▆▆▆▅▅▅  887 ms – 1.44 s
+   Responses    200 ×2,401   404 ×12   301 ×11   500 ×4   timeout ×3   503 ×1
+   Slowest now    2.31 s  https://shop.example.com/…/page/3?sort=newest&utm_source=newsletter
+                  1.98 s  https://shop.example.com/search?q=widgets&sort=price
+                  1.76 s  https://shop.example.com/products/blue-widget
+   Generator    2 workers  ·  lag 12 ms  ·  load 34%  ·  38 in flight
+   Ctrl+C = stop and report

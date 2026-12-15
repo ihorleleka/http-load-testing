@@ -1,0 +1,2 @@
+# The bin file's shebang must end in LF, or it breaks on Linux/macOS when published from a CRLF checkout.
+src/cli/main.ts text eol=lf

@@ -1,0 +1,20 @@
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                                                                                  │
+│   ✖  F A I L     Problems were found that need attention.                                        │
+│                                                                                                  │
+│   No requests completed.                                                                         │
+│   Load test (expected busy-day traffic) · 3 seconds · peak 50 users · no requests completed      │
+│                                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  Site        example.com · URL list (3 URLs)
+  Run         2026-12-14 10:00:00 → 10:00:03 UTC · 0 of 3 URLs requested · 1 worker
+  Stopped     Early, with Ctrl+C: the results cover only the part that ran.
+
+FINDINGS ───────────────────────────────────────────────────────────────────────────────────────────
+  ◆ Test was stopped before completion
+    The test was interrupted manually; results cover only the part that ran.
+
+WHAT TO DO NEXT ────────────────────────────────────────────────────────────────────────────────────
+  1. Check that the site is reachable from this machine (open https://example.com/ in a browser),
+     then run the test again.

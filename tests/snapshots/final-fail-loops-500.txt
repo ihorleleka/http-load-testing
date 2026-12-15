@@ -1,0 +1,163 @@
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                                                                                  │
+│   ✖  F A I L     Problems were found that need attention.                                        │
+│                                                                                                  │
+│   2 URLs redirect in a loop or exceed the redirect limit.                                        │
+│   Load test (expected busy-day traffic) · 85 seconds · peak 20 users · 2,350 requests            │
+│                                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  Site        www.example.org
+  Sitemap     https://www.example.org/sitemap.xml (64 URLs)
+  Run         2026-12-14 10:00:00 → 10:01:25 UTC · 64 of 70 URLs requested · 2 workers
+
+TARGETS vs ACTUAL ──────────────────────────────────────────────────────────────────────────────────
+  ✔  95% of page views within          2.62 s   target 3.00 s
+  ✖  Failed requests                   30.75%   target 1%  ·  615 of 2,000
+  Measured over the steady phases (ramps excluded).
+
+LATENCY ────────────────────────────────────────────────────────────────────────────────────────────
+               p50     p75     p90     p95     p99   p99.9     max
+  Response  481 ms  1.17 s  2.08 s  2.56 s  3.00 s  4.95 s  4.97 s
+  TTFB      183 ms  445 ms  790 ms  972 ms  1.14 s  1.88 s  1.89 s
+  Whole run, 1,635 successful requests. Response = until the last byte; TTFB = until the first byte.
+
+THROUGHPUT ─────────────────────────────────────────────────────────────────────────────────────────
+  Requests    2,350 in 85 seconds · 27.6 req/s on average · peak 33.4 req/s (5 s window)
+  Data        77.9 MB received · 0.92 MB/s · 48.8 KB per page on average
+  Pages       64 different URLs requested · 47 failed at least once · 6 never worked
+
+PHASES ─────────────────────────────────────────────────────────────────────────────────────────────
+  Phase                   Load              Time  Requests     p95  Errors  Target
+  Ramp up                 0→20 users  10 seconds       200  1.85 s   27.5%    ✖     ramp
+  Steady load (20 users)  20 users    60 seconds     2,000  2.62 s  30.75%    ✖
+  Ramp down               20→0 users  15 seconds       150  1.18 s     30%    ✖     ramp
+
+SLOWEST PAGES ──────────────────────────────────────────────────────────────────────────────────────
+     p95     p50  Requests  Page
+  4.91 s  596 ms        40  https://www.example.org/products/item-8
+  4.89 s  576 ms        24  https://www.example.org/products/item-14
+  4.82 s  464 ms        25  https://www.example.org/products/item-22
+  3.37 s  689 ms        43  https://www.example.org/products/item-39
+  2.94 s  541 ms        39  https://www.example.org/products/item-2
+  2.88 s  748 ms        56  https://www.example.org/products/item-6
+  2.86 s  646 ms        38  https://www.example.org/…/12/01/city-council-approves-new-budget-for-1
+  2.86 s  656 ms        39  https://www.example.org/…/12/07/city-council-approves-new-budget-for-7
+  2.85 s  422 ms        38  https://www.example.org/products/item-27
+  2.83 s  619 ms        32  https://www.example.org/products/item-29
+  The 10 slowest of 64 pages, ranked by p95: 95% of the views of a page were at least that fast.
+
+PROBLEMS ───────────────────────────────────────────────────────────────────────────────────────────
+  ✖ Redirect loop                                                              61 requests · 2 pages
+      "Redirect loop: https://www.example.org/old/a → [301] https://www.example.org/old/b → [301]
+       https://www.example.org/old/a"
+      https://www.example.org/old/b
+      https://www.example.org/old/a
+  ✖ Server error (HTTP 500)                                                  503 requests · 40 pages
+      "HTTP 500"
+      https://www.example.org/products/item-28
+      https://www.example.org/products/item-33
+      https://www.example.org/products/item-24
+      https://www.example.org/products/item-27
+      https://www.example.org/products/item-15
+      +35 more
+  ⚠ Page not found (HTTP 404)                                                 106 requests · 3 pages
+      https://www.example.org/news/2026/12/20/city-council-approves-new-budget-for-20
+      https://www.example.org/news/2026/12/19/city-council-approves-new-budget-for-19
+      https://www.example.org/news/2026/12/18/city-council-approves-new-budget-for-18
+  ✖ Page loaded but looked broken                                               37 requests · 1 page
+      "Body contains the error marker 'Unhandled Exception'"
+      https://www.example.org/news/2026/12/03/city-council-approves-new-budget-for-3
+  ✖ No complete response within 30 seconds                                       8 requests · 1 page
+      "No complete response within 30 seconds"
+      https://www.example.org/news/2026/12/02/city-council-approves-new-budget-for-2
+
+REDIRECTS ──────────────────────────────────────────────────────────────────────────────────────────
+  ✖ 2 pages redirect in a loop and never load
+      https://www.example.org/old/b
+        [301] https://www.example.org/old/a → [301] https://www.example.org/old/b
+      https://www.example.org/old/a
+        [301] https://www.example.org/old/b → [301] https://www.example.org/old/a
+
+SPEED DISTRIBUTION ─────────────────────────────────────────────────────────────────────────────────
+  50 ms – 100 ms   ███████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░    4.9%   80
+  100 ms – 200 ms  ████████████████████████████████████████████████   20.4%  334
+  200 ms – 300 ms  ███████████████████████████░░░░░░░░░░░░░░░░░░░░░   11.5%  188
+  300 ms – 500 ms  █████████████████████████████████░░░░░░░░░░░░░░░   14.2%  232
+  500 ms – 750 ms  ███████████████████████████░░░░░░░░░░░░░░░░░░░░░   11.6%  189
+  750 ms – 1.00 s  ██████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░    7.8%  127
+  1.00 s – 1.50 s  ██████████████████████████░░░░░░░░░░░░░░░░░░░░░░   11.1%  182
+  1.50 s – 2.00 s  ██████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░    7.5%  123
+  2.00 s – 3.00 s  ████████████████████████░░░░░░░░░░░░░░░░░░░░░░░░   10.0%  164  ▸ target 3.00 s
+  3.00 s – 5.00 s  ██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░    1.0%   16
+  Response times of the 1,635 successful requests.
+
+SECTIONS ───────────────────────────────────────────────────────────────────────────────────────────
+  Section      Pages  Requests     p50     p95  Errors
+  /products       40     1,478  507 ms  2.57 s  34.03%
+  /news           20       737  467 ms  2.53 s  20.49%
+  /old             2        61       –       –    100%
+  (home page)      1        38  269 ms  2.50 s      0%
+  /help            1        36  279 ms  2.63 s      0%
+
+STATUS CODES ───────────────────────────────────────────────────────────────────────────────────────
+  200 ×1,672 (71.15%)    301 ×61 (2.6%)    404 ×106 (4.51%)    500 ×503 (21.4%)
+  no response ×8 (0.34%)
+
+TIMELINE ───────────────────────────────────────────────────────────────────────────────────────────
+  p95         ▄▄█▇█▇██▇█████▁▁▁  1.18 s – 2.70 s
+  req/s       ▄▄████████████▁▁▁  10.0 – 33.4
+  users       ▁▅████████████▇▄▁  4 – 20
+  errors      ▁▃▃▃▄▄▃▇▅█▃▂▄▆▅▄▂  26% – 35.93%
+              0:00         1:25
+  One mark = 5 seconds.
+
+FINDINGS ───────────────────────────────────────────────────────────────────────────────────────────
+  ✖ 2 pages redirect in a circle and never load
+    Visitors would see a browser error for these pages. Examples:
+    - https://www.example.org/old/b
+    - https://www.example.org/old/a
+  ✖ Server errors (HTTP 500)
+    40 pages (503 requests) returned a server error. Examples:
+    - https://www.example.org/products/item-28
+    - https://www.example.org/products/item-33
+    - https://www.example.org/products/item-24
+    - https://www.example.org/products/item-27
+    - https://www.example.org/products/item-15
+    +35 more
+  ✖ Pages that loaded but looked broken
+    1 page (37 requests) returned a page that was empty, truncated, of the wrong type, or contained
+    an error message (first example: "Body contains the error marker 'Unhandled Exception'").
+    Example:
+    - https://www.example.org/news/2026/12/03/city-council-approves-new-budget-for-3
+  ✖ Pages that did not respond in time
+    1 page (8 requests) did not complete within 30 seconds. Example:
+    - https://www.example.org/news/2026/12/02/city-council-approves-new-budget-for-2
+  ⚠ Pages listed in the sitemap that do not exist (HTTP 404)
+    3 pages (106 requests) returned "not found". These should be removed from the sitemap or fixed.
+    Examples:
+    - https://www.example.org/news/2026/12/20/city-council-approves-new-budget-for-20
+    - https://www.example.org/news/2026/12/19/city-council-approves-new-budget-for-19
+    - https://www.example.org/news/2026/12/18/city-council-approves-new-budget-for-18
+  ⚠ 4 pages slower than the 3-second target
+    Slowest pages:
+    - https://www.example.org/products/item-8 (4.91 seconds)
+    - https://www.example.org/products/item-14 (4.89 seconds)
+    - https://www.example.org/products/item-22 (4.82 seconds)
+    - https://www.example.org/products/item-39 (3.37 seconds)
+  ◆ Sample of the sitemap tested
+    64 of 70 sitemap pages were included in this test.
+  ✔ 95% of page views loaded within 2.62 seconds
+    The target is 3.00 seconds. The typical (median) page loaded in 0.50 seconds.
+
+WHAT TO DO NEXT ────────────────────────────────────────────────────────────────────────────────────
+  1. Fix the redirect rules of the 2 pages that redirect in a loop, starting with
+     https://www.example.org/old/b.
+  2. Look in the server logs for the HTTP 500 errors on 40 pages (503 requests), for example
+     https://www.example.org/products/item-28 (and 1 other kind of server-side failure).
+  3. Check the page that loaded but looked broken (empty, cut off or showing an error), for example
+     https://www.example.org/news/2026/12/03/city-council-approves-new-budget-for-3.
+  4. Fix or remove from the sitemap the 3 URLs that return "not found" (404), for example
+     https://www.example.org/news/2026/12/20/city-council-approves-new-budget-for-20.
+  5. Speed up https://www.example.org/products/item-8 (95% of views took up to 4.91 s; target
+     3.00 s) and the 3 other pages slower than the target.

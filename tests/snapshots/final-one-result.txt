@@ -1,0 +1,53 @@
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                                                                                  │
+│   ✔  P A S S     The site met its targets.                                                       │
+│                                                                                                  │
+│   Steady-state p95 1.23 s (target 3.00 s), errors 0% (target 1%).                                │
+│   Load test (expected busy-day traffic) · 85 seconds · peak 50 users · 1 request                 │
+│                                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  Site        example.com · URL list (3 URLs)
+  Run         2026-12-14 10:00:00 → 10:01:25 UTC · 1 of 3 URLs requested · 1 worker
+
+TARGETS vs ACTUAL ──────────────────────────────────────────────────────────────────────────────────
+  ✔  95% of page views within          1.23 s   target 3.00 s
+  ✔  Failed requests                       0%   target 1%  ·  0 of 1
+  Measured over the steady phases (ramps excluded).
+
+LATENCY ────────────────────────────────────────────────────────────────────────────────────────────
+               p50     p75     p90     p95     p99   p99.9     max
+  Response  1.23 s  1.23 s  1.23 s  1.23 s  1.23 s  1.23 s  1.23 s
+  TTFB        0 ms    0 ms    0 ms    0 ms    0 ms    0 ms    0 ms
+  Whole run, 1 successful request. Response = until the last byte; TTFB = until the first byte.
+
+THROUGHPUT ─────────────────────────────────────────────────────────────────────────────────────────
+  Requests    1 in 85 seconds · 0.0 req/s on average
+  Data        4.9 KB received · 0.00 MB/s · 4.9 KB per page on average
+  Pages       1 different URL requested · none failed
+
+PHASES ─────────────────────────────────────────────────────────────────────────────────────────────
+  Phase                   Load              Time  Requests     p95  Errors  Target
+  Ramp up                 0→50 users  10 seconds         0       –       –    –     ramp
+  Steady load (50 users)  50 users    60 seconds         1  1.23 s      0%    ✔
+  Ramp down               50→0 users  15 seconds         0       –       –    –     ramp
+
+SLOWEST PAGES ──────────────────────────────────────────────────────────────────────────────────────
+     p95     p50  Requests  Page
+  1.23 s  1.23 s         1  https://example.com/
+
+STATUS CODES ───────────────────────────────────────────────────────────────────────────────────────
+  200 ×1 (100%)
+
+FINDINGS ───────────────────────────────────────────────────────────────────────────────────────────
+  ✔ No redirect loops detected
+    Across 1 different page, no page redirected in a circle or through an excessive chain (more than
+    10 redirects).
+  ✔ No failed requests
+    The only page view completed successfully.
+  ✔ 95% of page views loaded within 1.23 seconds
+    The target is 3.00 seconds. The typical (median) page loaded in 1.23 seconds.
+
+WHAT TO DO NEXT ────────────────────────────────────────────────────────────────────────────────────
+  1. Nothing needs fixing. Re-run this test after major releases or infrastructure changes to catch
+     regressions early.

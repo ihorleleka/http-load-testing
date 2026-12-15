@@ -1,0 +1,112 @@
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                                                                                  │
+│   ⚠  W A R N     The site coped, but some results were outside the targets.                      │
+│                                                                                                  │
+│   Marginally outside targets: p95 3.16 s (target 3.00 s), errors 1.33% (target 1%).              │
+│   Load test (expected busy-day traffic) · 1.6 minutes · peak 50 users · 2,900 requests           │
+│                                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  Site        shop.example.com · URL list (8 URLs)
+  Run         2026-12-14 10:00:00 → 10:01:35 UTC · 8 of 8 URLs requested · 1 worker
+
+TARGETS vs ACTUAL ──────────────────────────────────────────────────────────────────────────────────
+  ✖  95% of page views within          3.16 s   target 3.00 s
+  ✖  Failed requests                    1.33%   target 1%  ·  32 of 2,400
+  Measured over the steady phases (ramps excluded).
+
+LATENCY ────────────────────────────────────────────────────────────────────────────────────────────
+               p50     p75     p90     p95     p99   p99.9     max
+  Response  932 ms  1.77 s  2.69 s  3.09 s  4.70 s  7.87 s  7.89 s
+  TTFB      354 ms  674 ms  1.02 s  1.17 s  1.79 s  2.99 s  3.00 s
+  Whole run, 2,868 successful requests. Response = until the last byte; TTFB = until the first byte.
+
+THROUGHPUT ─────────────────────────────────────────────────────────────────────────────────────────
+  Requests    2,900 in 1.6 minutes · 30.5 req/s on average · peak 40.0 req/s (5 s window)
+  Data        136.8 MB received · 1.44 MB/s · 48.9 KB per page on average
+  Pages       8 different URLs requested · 2 failed at least once
+
+PHASES ─────────────────────────────────────────────────────────────────────────────────────────────
+  Phase                   Load              Time  Requests     p95  Errors  Target
+  Ramp up                 0→50 users  20 seconds       300  2.40 s      0%    ✔     ramp
+  Steady load (50 users)  50 users    60 seconds     2,400  3.16 s   1.33%    ✖
+  Ramp down               50→0 users  15 seconds       200  1.69 s      0%    ✔     ramp
+
+SLOWEST PAGES ──────────────────────────────────────────────────────────────────────────────────────
+     p95     p50  Requests  Page
+  4.34 s  1.16 s       383  https://shop.example.com/search?q=widgets&sort=price
+  3.37 s  1.06 s       354  https://shop.example.com/blog/2026/12/how-we-scaled-the-checkout
+  3.01 s  976 ms       635  https://shop.example.com/
+  2.95 s  818 ms       360  https://shop.example.com/products/blue-widget
+  2.86 s  853 ms       368  https://shop.example.com/about
+  2.82 s  884 ms       387  https://shop.example.com/products
+  2.79 s  865 ms       340  https://shop.example.com/products/red-widget
+  2.16 s  526 ms        73  https://shop.example.com/old-offer
+
+PROBLEMS ───────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ Page not found (HTTP 404)                                                   17 requests · 1 page
+      https://shop.example.com/old-offer
+  ✖ Server error (HTTP 500)                                                     15 requests · 1 page
+      "HTTP 500 Internal Server Error"
+      https://shop.example.com/search?q=widgets&sort=price
+
+SPEED DISTRIBUTION ─────────────────────────────────────────────────────────────────────────────────
+  100 ms – 200 ms   █████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░    1.8%   52
+  200 ms – 300 ms   █████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░    5.1%  146
+  300 ms – 500 ms   ████████████████████████████████████████████████   18.4%  527
+  500 ms – 750 ms   █████████████████████████████████████████░░░░░░░   15.8%  452
+  750 ms – 1.00 s   ███████████████████████████████░░░░░░░░░░░░░░░░░   11.8%  337
+  1.00 s – 1.50 s   ██████████████████████████████████████████░░░░░░   16.2%  464
+  1.50 s – 2.00 s   ██████████████████████████░░░░░░░░░░░░░░░░░░░░░░    9.9%  285
+  2.00 s – 3.00 s   ████████████████████████████████████████░░░░░░░░   15.2%  435  ▸ target 3.00 s
+  3.00 s – 5.00 s   █████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░    5.1%  146
+  5.00 s – 10.00 s  ██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░    0.8%   24
+  Response times of the 2,868 successful requests.
+
+SECTIONS ───────────────────────────────────────────────────────────────────────────────────────────
+  Section      Pages  Requests     p50     p95  Errors
+  /products        3     1,087  852 ms  2.85 s      0%
+  (home page)      1       635  976 ms  3.01 s      0%
+  /search          1       383  1.16 s  4.34 s   3.92%
+  /about           1       368  853 ms  2.86 s      0%
+  /blog            1       354  1.06 s  3.37 s      0%
+  /old-offer       1        73  526 ms  2.16 s  23.29%
+
+STATUS CODES ───────────────────────────────────────────────────────────────────────────────────────
+  200 ×2,868 (98.9%)    404 ×17 (0.59%)    500 ×15 (0.52%)
+
+TIMELINE ───────────────────────────────────────────────────────────────────────────────────────────
+  p95         ▃▅▅▄█▆▇▆▆▇▇▇▇▆▇▇▁▁▁  1.68 s – 3.52 s
+  req/s       ▁▁▁▁████████████▁▁▁  13.2 – 40.0
+  users       ▁▃▅▇████████████▇▄▂  5 – 50
+  errors      ▁▁▁▁██▃▅▆▅▅██▃▃█▁▁▁  0% – 2%
+              0:00           1:35
+  One mark = 5 seconds.
+
+FINDINGS ───────────────────────────────────────────────────────────────────────────────────────────
+  ✖ Server errors (HTTP 500)
+    1 page (15 requests) returned a server error. Example:
+    - https://shop.example.com/search?q=widgets&sort=price
+  ⚠ Pages that do not exist (HTTP 404)
+    1 page (17 requests) returned "not found". These should be fixed or removed from the URL list.
+    Example:
+    - https://shop.example.com/old-offer
+  ⚠ 3 pages slower than the 3-second target
+    Slowest pages:
+    - https://shop.example.com/search?q=widgets&sort=price (4.34 seconds)
+    - https://shop.example.com/blog/2026/12/how-we-scaled-the-checkout (3.37 seconds)
+    - https://shop.example.com/ (3.01 seconds)
+  ⚠ 95% of page views loaded within 3.16 seconds
+    The target is 3.00 seconds. The typical (median) page loaded in 1.02 seconds.
+  ✔ No redirect loops detected
+    Across 8 different pages, no page redirected in a circle or through an excessive chain (more
+    than 10 redirects).
+
+WHAT TO DO NEXT ────────────────────────────────────────────────────────────────────────────────────
+  1. Look in the server logs for the HTTP 500 errors on 1 page (15 requests), for example
+     https://shop.example.com/search?q=widgets&sort=price.
+  2. Fix or remove from the URL list the URL that returns "not found" (404), for example
+     https://shop.example.com/old-offer.
+  3. Speed up https://shop.example.com/search?q=widgets&sort=price (95% of views took up to 4.34 s;
+     target 3.00 s) and the 2 other pages slower than the target.
+  4. Re-run the same test after the fixes to confirm them.

@@ -1,0 +1,134 @@
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                                                                                  │
+│   ◆  L I M I T   F O U N D     The capacity limit of the site was found.                         │
+│                                                                                                  │
+│   Targets were met up to 30 users; they were exceeded at 40 users.                               │
+│   Stress test (finding the capacity limit) · 2.5 minutes · peak 40 users · 1,560 requests        │
+│                                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  Site        api.example.net · URL list (4 URLs)
+  Run         2026-12-14 10:00:00 → 10:02:30 UTC · 4 of 4 URLs requested · 1 worker
+
+TARGETS vs ACTUAL ──────────────────────────────────────────────────────────────────────────────────
+  ✖  95% of page views within          4.82 s   target 3.00 s
+  ✖  Failed requests                    4.62%   target 1%  ·  72 of 1,560
+  Measured over all load steps together; CAPACITY below judges each step.
+
+LATENCY ────────────────────────────────────────────────────────────────────────────────────────────
+               p50     p75     p90     p95     p99   p99.9     max
+  Response  634 ms  1.86 s  3.80 s  4.82 s  5.85 s  9.72 s  9.75 s
+  TTFB      241 ms  706 ms  1.45 s  1.83 s  2.22 s  3.69 s  3.71 s
+  Whole run, 1,488 successful requests. Response = until the last byte; TTFB = until the first byte.
+
+THROUGHPUT ─────────────────────────────────────────────────────────────────────────────────────────
+  Requests    1,560 in 2.5 minutes · 10.4 req/s on average · peak 20.0 req/s (5 s window)
+  Data        71.0 MB received · 0.47 MB/s · 48.8 KB per page on average
+  Pages       4 different URLs requested · 4 failed at least once
+
+PHASES ─────────────────────────────────────────────────────────────────────────────────────────────
+  Phase               Load            Time  Requests     p95  Errors  Target
+  Step 1 (10 users)   10 users  30 seconds       150  421 ms      0%    ✔
+  Step 2 (20 users)   20 users  30 seconds       300  692 ms      0%    ✔
+  Step 3 (30 users)   30 users  30 seconds       450  1.50 s      0%    ✔
+  Step 4 (40 users)   40 users  30 seconds       600  5.62 s     12%    ✖     limit reached
+  Step 5 (50 users)   50 users           –         –       –       –    –     skipped
+  Recovery (2 users)  2 users   30 seconds        60  474 ms      0%    ✔     recovery
+
+CAPACITY ───────────────────────────────────────────────────────────────────────────────────────────
+  ✔ Within targets up to      30 users      p95 1.50 s · errors 0%
+  ✖ Targets broken at         40 users      p95 5.62 s · errors 12%
+  ✔ Recovery at 2 users       recovered     p95 474 ms · errors 0%
+  In plain words: the site stays within the targets up to about 30 simultaneous visitors; at 40 it
+  no longer does.
+
+SLOWEST PAGES ──────────────────────────────────────────────────────────────────────────────────────
+     p95     p50  Requests  Page
+  5.04 s  702 ms       385  https://api.example.net/catalog/shoes?page=2
+  4.97 s  586 ms       397  https://api.example.net/account/login
+  4.74 s  681 ms       365  https://api.example.net/catalog
+  4.48 s  579 ms       413  https://api.example.net/
+
+PROBLEMS ───────────────────────────────────────────────────────────────────────────────────────────
+  ✖ Server error (HTTP 503)                                                    60 requests · 4 pages
+      "HTTP 503 Service Unavailable"
+      https://api.example.net/catalog
+      https://api.example.net/account/login
+      https://api.example.net/catalog/shoes?page=2
+      https://api.example.net/
+  ✖ No complete response within 30 seconds                                     12 requests · 4 pages
+      https://api.example.net/account/login
+      https://api.example.net/
+      https://api.example.net/catalog/shoes?page=2
+      https://api.example.net/catalog
+
+SPEED DISTRIBUTION ─────────────────────────────────────────────────────────────────────────────────
+  50 ms – 100 ms    ████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░    3.8%   56
+  100 ms – 200 ms   ███████████████████████████████████████████████░   14.2%  212
+  200 ms – 300 ms   ████████████████████████████████████████░░░░░░░░   12.1%  180
+  300 ms – 500 ms   ████████████████████████████████████████████████   14.5%  216
+  500 ms – 750 ms   ██████████████████████████████░░░░░░░░░░░░░░░░░░    9.0%  134
+  750 ms – 1.00 s   █████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░    4.0%   60
+  1.00 s – 1.50 s   ███████████████████████████████████████░░░░░░░░░   11.7%  174
+  1.50 s – 2.00 s   ████████████████████████░░░░░░░░░░░░░░░░░░░░░░░░    7.2%  107
+  2.00 s – 3.00 s   █████████████████████████████░░░░░░░░░░░░░░░░░░░    8.7%  129  ▸ target 3.00 s
+  3.00 s – 5.00 s   ███████████████████████████████████░░░░░░░░░░░░░   10.6%  158
+  5.00 s – 10.00 s  ██████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░    4.2%   62
+  Response times of the 1,488 successful requests.
+
+SECTIONS ───────────────────────────────────────────────────────────────────────────────────────────
+  Section      Pages  Requests     p50     p95  Errors
+  /catalog         2       750  696 ms  4.88 s   4.67%
+  (home page)      1       413  579 ms  4.48 s   4.12%
+  /account         1       397  586 ms  4.97 s   5.04%
+
+STATUS CODES ───────────────────────────────────────────────────────────────────────────────────────
+  200 ×1,488 (95.38%)    503 ×60 (3.85%)    no response ×12 (0.77%)
+
+TIMELINE ───────────────────────────────────────────────────────────────────────────────────────────
+  p95         ▁▁▁▁▁▁▁▁▁▁▁▁▃▂▂▂▂▂██████▂▁▁▁▁▁  391 ms – 5.75 s
+  req/s       ▂▂▂▂▂▂▄▄▄▄▄▄▆▆▆▆▆▆██████▁▁▁▁▁▁  2.0 – 20.0
+  users       ▂▂▂▂▂▂▄▄▄▄▄▄▆▆▆▆▆▆██████▁▁▁▁▁▁  2 – 40
+  errors      ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁██████▁▁▁▁▁▁  0% – 12%
+              0:00                      2:30
+  One mark = 5 seconds.
+
+FINDINGS ───────────────────────────────────────────────────────────────────────────────────────────
+  ✖ Server errors (HTTP 503)
+    4 pages (60 requests) returned a server error. Examples:
+    - https://api.example.net/catalog
+    - https://api.example.net/account/login
+    - https://api.example.net/catalog/shoes?page=2
+    - https://api.example.net/
+  ✖ Pages that did not respond in time
+    4 pages (12 requests) did not complete within 30 seconds. Examples:
+    - https://api.example.net/account/login
+    - https://api.example.net/
+    - https://api.example.net/catalog/shoes?page=2
+    - https://api.example.net/catalog
+  ⚠ 4 pages slower than the 3-second target
+    Slowest pages:
+    - https://api.example.net/catalog/shoes?page=2 (5.04 seconds)
+    - https://api.example.net/account/login (4.97 seconds)
+    - https://api.example.net/catalog (4.74 seconds)
+    - https://api.example.net/ (4.48 seconds)
+  ⚠ 95% of page views loaded within 4.82 seconds
+    The target is 3.00 seconds. The typical (median) page loaded in 0.63 seconds.
+  ◆ Capacity limit: between 30 and 40 simultaneous visitors
+    Up to 30 simultaneous visitors the site met both targets. At 40 simultaneous visitors: 95% of
+    page views took up to 5.62 seconds and 12% of requests failed.
+  ✔ No redirect loops detected
+    Across 4 different pages, no page redirected in a circle or through an excessive chain (more
+    than 10 redirects).
+  ✔ The site recovered after the peak
+    After the heavy phase, response times returned to 0.47 seconds (95th percentile) with no lasting
+    errors.
+
+WHAT TO DO NEXT ────────────────────────────────────────────────────────────────────────────────────
+  1. Look in the server logs for the HTTP 503 errors on 4 pages (60 requests), for example
+     https://api.example.net/catalog (and 1 other kind of server-side failure).
+  2. Speed up https://api.example.net/catalog/shoes?page=2 (95% of views took up to 5.04 s; target
+     3.00 s) and the 3 other pages slower than the target.
+  3. Plan capacity so that peak traffic stays below about 30 simultaneous visitors (the targets
+     broke at 40), or scale the site out before busy periods.
+  4. Re-run the same test after the fixes to confirm them.

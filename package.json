@@ -1,0 +1,46 @@
+{
+  "name": "@ihorleleka/http-load-testing",
+  "version": "0.1.0",
+  "description": "Sitemap / URL-list HTTP load testing CLI with a rich console report.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ihorleleka/http-load-testing.git"
+  },
+  "homepage": "https://github.com/ihorleleka/http-load-testing#readme",
+  "bugs": {
+    "url": "https://github.com/ihorleleka/http-load-testing/issues"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "http-load-testing": "dist/cli/main.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "undici": "^8.14.1"
+  }
+}

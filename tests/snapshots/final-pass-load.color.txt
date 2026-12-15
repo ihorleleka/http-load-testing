@@ -1,0 +1,100 @@
+<32>┌─</39><32>─────────────────────────────────────────────────────────────────────────────────────────────────┐</39>
+<32>│</39>                                                                                                  <32>│</39>
+<32>│</39>   <1><32>✔  P A S S</39></22><1>     The site met its targets.</22>                                                       <32>│</39>
+<32>│</39>                                                                                                  <32>│</39>
+<32>│</39>   Steady-state p95 757 ms (target 3.00 s), errors 0% (target 1%).                                <32>│</39>
+<32>│</39>   <2>Load test (expected busy-day traffic) · 1.6 minutes · peak 50 users · 3,700 requests</22>           <32>│</39>
+<32>│</39>                                                                                                  <32>│</39>
+<32>└──────────────────────────────────────────────────────────────────────────────────────────────────┘</39>
+
+  <2>Site        </22><1>shop.example.com</22> <2>· URL list (7 URLs)</22>
+  <2>Run         </22><2>2026-12-14 10:00:00 → 10:01:35 UTC</22> <2>·</22> <2>7 of 7 URLs requested</22> <2>·</22> <2>1 worker</22>
+
+<1><36>TARGETS vs ACTUAL</39></22> <2>──────────────────────────────────────────────────────────────────────────────────</22>
+  <32>✔</39>  95% of page views within      <1><32>    757 ms</39></22>   <2>target 3.00 s</22>
+  <32>✔</39>  Failed requests               <1><32>        0%</39></22>   <2>target 1%  ·  0 of 3,000</22>
+<2>  Measured over the steady phases (ramps excluded).</22>
+
+<1><36>LATENCY</39></22> <2>────────────────────────────────────────────────────────────────────────────────────────────</22>
+<2>               p50     p75     p90     p95     p99   p99.9     max</22>
+  Response  194 ms  368 ms  557 ms  737 ms  1.10 s  1.82 s  2.14 s
+  TTFB       74 ms  140 ms  212 ms  280 ms  416 ms  692 ms  814 ms
+<2>  Whole run, 3,700 successful requests. Response = until the last byte; TTFB = until the first byte.</22>
+
+<1><36>THROUGHPUT</39></22> <2>─────────────────────────────────────────────────────────────────────────────────────────</22>
+  <2>Requests    </22><1>3,700</22> in 1.6 minutes <2>·</22> 38.9 req/s on average <2>·</22> peak 50.0 req/s <2>(5 s window)</22>
+  <2>Data        </22><1>176.4 MB</22> received <2>·</22> 1.86 MB/s <2>·</22> 48.8 KB per page on average
+  <2>Pages       </22>7 different URLs requested <2>·</22> none failed
+
+<1><36>PHASES</39></22> <2>─────────────────────────────────────────────────────────────────────────────────────────────</22>
+<2>  Phase                   Load              Time  Requests     p95  Errors  Target</22>
+  Ramp up                 0→50 users  20 seconds       400  667 ms      0%    <32>✔</39>     <2>ramp</22>
+  Steady load (50 users)  50 users    60 seconds     3,000  757 ms      0%    <32>✔</39>
+  Ramp down               50→0 users  15 seconds       300  516 ms      0%    <32>✔</39>     <2>ramp</22>
+
+<1><36>SLOWEST PAGES</39></22> <2>──────────────────────────────────────────────────────────────────────────────────────</22>
+<2>     p95     p50  Requests  Page</22>
+  1.16 s  348 ms       521  https://shop.example.com/search?q=widgets&sort=price
+  770 ms  226 ms       566  https://shop.example.com/blog/2026/12/how-we-scaled-the-checkout
+  556 ms  161 ms       515  https://shop.example.com/products/red-widget
+  555 ms  177 ms       504  https://shop.example.com/products/blue-widget
+  536 ms  153 ms       528  https://shop.example.com/about
+  535 ms  173 ms       553  https://shop.example.com/
+  535 ms  161 ms       513  https://shop.example.com/products
+
+<1><36>REDIRECTS</39></22> <2>──────────────────────────────────────────────────────────────────────────────────────────</22>
+  <36>◆</39> <1>1 URL redirects to another address</22><2> · it works; using the final address saves a round-trip</22>
+      https://shop.example.com/products <2>→</22> https://shop.example.com/products/
+
+<1><36>SPEED DISTRIBUTION</39></22> <2>─────────────────────────────────────────────────────────────────────────────────</22>
+  ≤ 50 ms          <32>██████</39><2>░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</22>    3.1%  <2>115</22>
+  50 ms – 100 ms   <32>████████████████████████████████████████</39><2>░░░░░░░░</22>   21.9%  <2>811</22>
+  100 ms – 200 ms  <32>████████████████████████████████████████████████</39>   26.2%  <2>971</22>
+  200 ms – 300 ms  <32>█████████████████████████████</39><2>░░░░░░░░░░░░░░░░░░░</22>   16.1%  <2>596</22>
+  300 ms – 500 ms  <32>██████████████████████████████████</39><2>░░░░░░░░░░░░░░</22>   18.6%  <2>687</22>
+  500 ms – 750 ms  <32>█████████████████</39><2>░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</22>    9.3%  <2>344</22>
+  750 ms – 1.00 s  <32>█████</39><2>░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</22>    2.7%  <2>100</22>
+  1.00 s – 1.50 s  <32>████</39><2>░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</22>    1.9%  <2> 72</22>
+  1.50 s – 2.00 s  <32>█</39><2>░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</22>   <0.1%  <2>  1</22>
+  2.00 s – 3.00 s  <32>█</39><2>░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</22>   <0.1%  <2>  3</22>  <2>▸ target 3.00 s</22>
+  <2>Response times of the 3,700 successful requests.</22>
+
+<1><36>SECTIONS</39></22> <2>───────────────────────────────────────────────────────────────────────────────────────────</22>
+<2>  Section      Pages  Requests     p50     p95  Errors</22>
+  /products        3     1,532  166 ms  552 ms      0%
+  /blog            1       566  226 ms  770 ms      0%
+  (home page)      1       553  173 ms  535 ms      0%
+  /about           1       528  153 ms  536 ms      0%
+  /search          1       521  348 ms  1.16 s      0%
+
+<1><36>STATUS CODES</39></22> <2>───────────────────────────────────────────────────────────────────────────────────────</22>
+  <32>200</39> <2>×</22>3,700 <2>(100%)</22>
+
+<1><36>TIMELINE</39></22> <2>───────────────────────────────────────────────────────────────────────────────────────────</22>
+  <2>p95         </22><36>▅▃▅▃▆▆▆███▆▆▆▆▆▆▁▃▁</39>  <2>487 ms – 837 ms</22>
+  <2>req/s       </22><36>▁▁▁▁████████████▁▁▁</39>  <2>20.0 – 50.0</22>
+  <2>users       </22><36>▁▃▅▇████████████▇▄▂</39>  <2>5 – 50</22>
+              <2>0:00           1:35</22>
+  <2>One mark = 5 seconds.</22>
+
+<1><36>FINDINGS</39></22> <2>───────────────────────────────────────────────────────────────────────────────────────────</22>
+  <36>◆</39> <1>1 URL redirects to a different address</22>
+<2>    It works, but it is faster to use the final address to avoid an extra round-trip. Example:</22>
+    <2>-</22> https://shop.example.com/products → [301] https://shop.example.com/products/ → [200]
+  <32>✔</39> <1>No redirect loops detected</22>
+<2>    Across 7 different pages, no page redirected in a circle or through an excessive chain (more</22>
+<2>    than 10 redirects).</22>
+  <32>✔</39> <1>No failed requests</22>
+<2>    All 3,700 page views completed successfully.</22>
+  <32>✔</39> <1>95% of page views loaded within 0.76 seconds</22>
+<2>    The target is 3.00 seconds. The typical (median) page loaded in 0.20 seconds.</22>
+  <32>✔</39> <1>Handled 50 simultaneous visitors within targets</22>
+<2>    At this level 95% of page views loaded within 0.76 seconds with 0% errors.</22>
+
+<1><36>WHAT TO DO NEXT</39></22> <2>────────────────────────────────────────────────────────────────────────────────────</22>
+  <1><36>1.</39></22> Nothing needs fixing. Re-run this test after major releases or infrastructure changes to catch
+     regressions early.
+
+<1><36>FILES</39></22> <2>──────────────────────────────────────────────────────────────────────────────────────────────</22>
+  <36>▸</39> reports/shop-20261214-100000/report.html
+  <36>▸</39> reports/shop-20261214-100000/results.json

@@ -1,0 +1,91 @@
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                                                                                  │
+│   ✔  P A S S     The site met its targets.                                                       │
+│                                                                                                  │
+│   Steady-state p95 2.40 s (target 3.00 s), errors 0% (target 1%).                                │
+│   Load test (expected busy-day traffic) · 85 seconds · peak 400 users · 3,000 requests           │
+│                                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  Site        shop.example.com · URL list (3 URLs)
+  Run         2026-12-14 10:00:00 → 10:01:25 UTC · 3 of 3 URLs requested · 4 workers
+
+TARGETS vs ACTUAL ──────────────────────────────────────────────────────────────────────────────────
+  ✔  95% of page views within          2.40 s   target 3.00 s
+  ✔  Failed requests                       0%   target 1%  ·  0 of 2,500
+  Measured over the steady phases (ramps excluded).
+
+LATENCY ────────────────────────────────────────────────────────────────────────────────────────────
+               p50     p75     p90     p95     p99   p99.9     max
+  Response  650 ms  1.28 s  1.99 s  2.34 s  2.67 s  4.39 s  4.40 s
+  TTFB      247 ms  486 ms  756 ms  890 ms  1.01 s  1.67 s  1.67 s
+  Whole run, 3,000 successful requests. Response = until the last byte; TTFB = until the first byte.
+
+THROUGHPUT ─────────────────────────────────────────────────────────────────────────────────────────
+  Requests    3,000 in 85 seconds · 35.3 req/s on average · peak 41.8 req/s (5 s window)
+  Data        142.9 MB received · 1.68 MB/s · 48.8 KB per page on average
+  Pages       3 different URLs requested · none failed
+
+PHASES ─────────────────────────────────────────────────────────────────────────────────────────────
+  Phase                    Load               Time  Requests     p95  Errors  Target
+  Ramp up                  0→400 users  10 seconds       300  1.58 s      0%    ✔     ramp
+  Steady load (400 users)  400 users    60 seconds     2,500  2.40 s      0%    ✔
+  Ramp down                400→0 users  15 seconds       200  1.28 s      0%    ✔     ramp
+
+SLOWEST PAGES ──────────────────────────────────────────────────────────────────────────────────────
+     p95     p50  Requests  Page
+  2.41 s  662 ms     1,004  https://shop.example.com/
+  2.34 s  665 ms       988  https://shop.example.com/products
+  2.31 s  622 ms     1,008  https://shop.example.com/products/blue-widget
+
+SPEED DISTRIBUTION ─────────────────────────────────────────────────────────────────────────────────
+  100 ms – 200 ms  █████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░    6.6%  197
+  200 ms – 300 ms  ██████████████████████████████████████░░░░░░░░░░   15.0%  449
+  300 ms – 500 ms  ████████████████████████████████████████████████   18.9%  566
+  500 ms – 750 ms  ██████████████████████████████████████░░░░░░░░░░   14.9%  447
+  750 ms – 1.00 s  ███████████████████████████░░░░░░░░░░░░░░░░░░░░░   10.6%  318
+  1.00 s – 1.50 s  ██████████████████████████████████████░░░░░░░░░░   14.9%  447
+  1.50 s – 2.00 s  ████████████████████████░░░░░░░░░░░░░░░░░░░░░░░░    9.4%  281
+  2.00 s – 3.00 s  ███████████████████████░░░░░░░░░░░░░░░░░░░░░░░░░    9.0%  271  ▸ target 3.00 s
+  3.00 s – 5.00 s  ██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░    0.8%   24
+  Response times of the 3,000 successful requests.
+
+SECTIONS ───────────────────────────────────────────────────────────────────────────────────────────
+  Section      Pages  Requests     p50     p95  Errors
+  /products        2     1,996  645 ms  2.32 s      0%
+  (home page)      1     1,004  662 ms  2.41 s      0%
+
+STATUS CODES ───────────────────────────────────────────────────────────────────────────────────────
+  200 ×3,000 (100%)
+
+TIMELINE ───────────────────────────────────────────────────────────────────────────────────────────
+  p95         ▃▃████████████▁▁▁  1.25 s – 2.44 s
+  req/s       ▅▅████████████▁▁▁  13.2 – 41.8
+  users       ▁▅████████████▇▄▁  80 – 400
+              0:00         1:25
+  One mark = 5 seconds.
+
+FINDINGS ───────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ Test machine may be a bottleneck
+    Load generator CPU was above 85% for 100% of the run; latencies may be inflated by the test
+    machine itself. The load generator's event loop was delayed by more than 100 ms for 100% of the
+    run; client-side queuing may have inflated latencies.
+  ✔ No redirect loops detected
+    Across 3 different pages, no page redirected in a circle or through an excessive chain (more
+    than 10 redirects).
+  ✔ No failed requests
+    All 3,000 page views completed successfully.
+  ✔ 95% of page views loaded within 2.40 seconds
+    The target is 3.00 seconds. The typical (median) page loaded in 0.70 seconds.
+  ✔ Handled 400 simultaneous visitors within targets
+    At this level 95% of page views loaded within 2.40 seconds with 0% errors.
+
+GENERATOR ──────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ The test machine itself was overloaded, so some numbers may be inflated.
+    4 workers · max event-loop lag 417 ms · load avg 94% (max 98%) · peak 132 in flight
+    Trust the trend more than the exact numbers; for exact numbers run fewer users per machine, add
+    --workers, or use a bigger machine.
+
+WHAT TO DO NEXT ────────────────────────────────────────────────────────────────────────────────────
+  1. Re-run with more --workers or from a stronger machine: the test machine was overloaded, so the
+     numbers may be inflated.
