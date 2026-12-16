@@ -89,7 +89,9 @@ test('(d) closed model with 2 workers ramps to the full user count', async () =>
 test('(e) open model holds the arrival rate', async () => {
   await withSite(async (site) => {
     const s = await runTest(
-      parseArgs(['custom', '--model', 'open', '--urls', okUrls(site), '--stage', '40@4s', '--workers', '2']),
+      // /slow (about 300 ms) keeps requests in flight long enough to be sampled: against instant pages a fast machine
+      // (a CI runner) can find none in flight at every sampling instant, and peak concurrency would honestly read 0
+      parseArgs(['custom', '--model', 'open', '--urls', `${site.baseUrl}/slow`, '--stage', '40@4s', '--workers', '2']),
       quiet,
     );
     const steady = s.phases[0]!.stats;
