@@ -98,4 +98,4 @@ export const ABORT_WINDOW_SEC = 20;
 export const ABORT_MIN_REQUESTS = 50;
 
 /** Kept in sync with package.json by tests/types.test.ts. */
-export const VERSION: string = '0.1.0';
+export const VERSION: string = '0.1.1';

@@ -1,6 +1,6 @@
 {
   "name": "@ihorleleka/http-load-testing",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sitemap / URL-list HTTP load testing CLI with a rich console report.",
   "type": "module",
   "license": "MIT",
